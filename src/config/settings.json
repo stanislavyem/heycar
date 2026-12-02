@@ -4,10 +4,10 @@
     "meta": [
       {
         "name": "description",
-        "content": "CarPal is your AI car-buying advocate: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
+        "content": "CarPal is your AI car-buying: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
       },
       {
-        "title": "CarPal | Independent AI Car Buying Advocate"
+        "title": "CarPal | AI Car Buying"
       },
       {
         "property": "og:site_name",
@@ -34,11 +34,11 @@
     "/": {
       "meta": [
         {
-          "title": "CarPal | Independent AI Car Buying Advocate"
+          "title": "CarPal | AI Car Buying"
         },
         {
           "name": "description",
-          "content": "CarPal is your AI car-buying advocate: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
+          "content": "CarPal is your AI car-buying: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
         },
         {
           "property": "og:type",
@@ -46,11 +46,11 @@
         },
         {
           "property": "og:title",
-          "content": "CarPal | Independent AI Car Buying Advocate"
+          "content": "CarPal | AI Car Buying"
         },
         {
           "property": "og:description",
-          "content": "CarPal is your AI car-buying advocate: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
+          "content": "CarPal is your AI car-buying: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
         },
         {
           "property": "og:image",
@@ -66,11 +66,11 @@
         },
         {
           "name": "twitter:title",
-          "content": "CarPal | Independent AI Car Buying Advocate"
+          "content": "CarPal | AI Car Buying"
         },
         {
           "name": "twitter:description",
-          "content": "CarPal is your AI car-buying advocate: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
+          "content": "CarPal is your AI car-buying: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you."
         },
         {
           "name": "twitter:image",

@@ -1,19 +1,17 @@
 
 'use client'
 
-import { useState } from 'react'
 import {
-  createVehicleAnalysis,
-  getVehicleAnalysis,
-  getVehicleReport,
-  parseVehicleListing,
-  type VehicleAnalysisInput,
-  type VehicleDecision,
-} from '@/services/vehicleAnalysis'
+    createVehicleAnalysis,
+    getVehicleAnalysis,
+    getVehicleReport,
+    type VehicleAnalysisInput,
+    type VehicleDecision,
+  } from '@/services/vehicleAnalysis';
+import { useCarCheck } from "@/hooks/useCarCheck";
+import { CarCheck } from "../../components/Sections/Home/car-check";
 
-import { ContactForm } from '@/app/blocks/contact-form'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/app/ui/tabs'
-
+const { handleUrlSubmit, handleManualSubmit } = useCarCheck();
 const money = (value: string | number | null | undefined) => {
   if (value === null || value === undefined || value === '') {
     return 'Not available'
@@ -45,71 +43,22 @@ const recommendationLabels: Record<string, string> = {
   insufficient_data: 'Insufficient Data',
 }
 
-const parseNumber = (value?: string) => {
-  if (!value?.trim()) return undefined
-
-  const number = Number(value.replace(/[$,]/g, ''))
-
-  return Number.isFinite(number) ? number : undefined
-}
-
-function buildPayload(
-  vehicle: {
-    listingId: string
-    year: number
-    make: string
-    model: string
-    askingPrice: number
-    vin?: string
-    trim?: string
-    mileage?: number
-    location?: string
-    sourceName?: string
+export async function submitAnalysis(
+    payload: VehicleAnalysisInput
+  ): Promise<{ analysisId: string; report: VehicleDecision }> {
+    const created = await createVehicleAnalysis(payload);
+  
+    await getVehicleAnalysis(created.analysis_id);
+  
+    const report = await getVehicleReport(created.analysis_id);
+  
+    return {
+      analysisId: created.analysis_id,
+      report,
+    };
   }
-): VehicleAnalysisInput {
-  return {
-    vehicle: {
-      listing_id: vehicle.listingId,
-      year: vehicle.year,
-      make: vehicle.make.trim(),
-      model: vehicle.model.trim(),
-      asking_price: vehicle.askingPrice,
-      currency: 'USD',
 
-      ...(vehicle.vin && { vin: vehicle.vin }),
-      ...(vehicle.trim && { trim: vehicle.trim }),
-      ...(vehicle.mileage !== undefined && {
-        mileage: vehicle.mileage,
-      }),
-      ...(vehicle.location && {
-        location_region: vehicle.location,
-      }),
-      ...(vehicle.sourceName && {
-        source_name: vehicle.sourceName,
-      }),
-
-      seller_type: 'unknown',
-      title_status: 'unknown',
-    },
-  }
-}
-
-async function submitAnalysis(
-  payload: VehicleAnalysisInput
-): Promise<{ analysisId: string; report: VehicleDecision }> {
-  const created = await createVehicleAnalysis(payload)
-
-  await getVehicleAnalysis(created.analysis_id)
-
-  const report = await getVehicleReport(created.analysis_id)
-
-  return {
-    analysisId: created.analysis_id,
-    report,
-  }
-}
-
-function VehicleReport({
+export function VehicleReport({
   report,
   analysisId,
   onReset,
@@ -443,107 +392,12 @@ function VehicleReport({
 }
 
 export default function AnalyzeClient() {
-  const [report, setReport] = useState<VehicleDecision | null>(null)
-  const [analysisId, setAnalysisId] = useState('')
-
-  const runAnalysis = async (payload: VehicleAnalysisInput) => {
-    const result = await submitAnalysis(payload)
-
-    setAnalysisId(result.analysisId)
-    setReport(result.report)
-  }
-
-  // URL submission:
-  // Parse the listing, build the API payload, and retrieve the report.
-  const handleUrlSubmit = async (values: Record<string, string>) => {
-    const listingUrl = values.url?.trim()
-
-    if (!listingUrl) {
-      throw new Error('Please enter a vehicle listing URL.')
-    }
-
-    let parsedUrl: URL
-
-    try {
-      parsedUrl = new URL(listingUrl)
-    } catch {
-      throw new Error('Please enter a valid listing URL.')
-    }
-
-    if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
-      throw new Error('Please enter a valid HTTP or HTTPS listing URL.')
-    }
-
-    const parsed = await parseVehicleListing(listingUrl)
-
-    if (!parsed.year || !parsed.make || !parsed.model || parsed.asking_price == null) {
-      throw new Error(
-        'The listing did not provide enough vehicle information. Please enter the vehicle details manually.'
-      )
-    }
-
-    const payload: VehicleAnalysisInput = {
-      vehicle: {
-        listing_id: listingUrl,
-        year: parsed.year,
-        make: parsed.make,
-        model: parsed.model,
-        asking_price: parsed.asking_price,
-        currency: 'USD',
-        ...(parsed.vin && { vin: parsed.vin }),
-        ...(parsed.trim && { trim: parsed.trim }),
-        ...(parsed.mileage != null && { mileage: parsed.mileage }),
-        ...(parsed.location_region && {
-          location_region: parsed.location_region,
-        }),
-        seller_type: parsed.seller_type ?? 'unknown',
-        title_status: parsed.title_status ?? 'unknown',
-        source_name: parsed.source_name || parsedUrl.hostname,
-      },
-    }
-
-    await runAnalysis(payload)
-  }
-
-  // Manual submission:
-  // Keep the ContactForm UI unchanged and only change its submission action.
-  const handleManualSubmit = async (values: Record<string, string>) => {
-    const year = parseNumber(values.year)
-    const askingPrice = parseNumber(values.price)
-
-    if (!year || !askingPrice) {
-      throw new Error('Please provide a valid vehicle year and asking price.')
-    }
-
-    const mileage = parseNumber(values.mileage)
-
-    const payload = buildPayload({
-      listingId: `manual-${Date.now()}`,
-      year,
-      make: values.make ?? '',
-      model: values.model ?? '',
-      askingPrice,
-      trim: values.trim?.trim() || undefined,
-      vin: values.vin?.trim() || undefined,
-      mileage,
-      location: values.zip?.trim() || undefined,
-      sourceName: 'Manual entry',
-    })
-
-    await runAnalysis(payload)
-  }
-
-  const resetAnalysis = () => {
-    setReport(null)
-    setAnalysisId('')
-  }
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-8 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
 
-        {!report ? (
-          <>
+        <>
             <h1 className="max-w-3xl font-display text-(length:--display-h1-size) leading-(--display-h1-leading) font-medium tracking-(--display-h1-tracking)">
               Check a car before you talk price.
             </h1>
@@ -552,135 +406,11 @@ export default function AnalyzeClient() {
               Paste a listing or enter the details yourself. 
               You get the fair market range, the history and every fee worth questioning.
             </p>
-
-            <Tabs defaultValue="link" className="mt-12 max-w-2xl">
-
-              <TabsList>
-                <TabsTrigger value="link">
-                  Paste a car link
-                </TabsTrigger>
-
-                <TabsTrigger value="manual">
-                  Enter details manually
-                </TabsTrigger>
-              </TabsList>
-
-              {/* URL tab */}
-              <TabsContent value="link" className="mt-8">
-                <ContactForm
-                  formId="car-link-check"
-                  onSubmit={handleUrlSubmit}
-                  fields={[
-                    {
-                      name: 'url',
-                      label: 'Listing link',
-                      required: true,
-                      placeholder: 'https://dealer.com/listing/2021-suv',
-                    },
-                    {
-                      name: 'email',
-                      label: 'Email for your report',
-                      type: 'email',
-                      required: true,
-                    },
-                  ]}
-                  submitLabel="Parse listing and analyze vehicle"
-                  successMessage="Your vehicle analysis is ready."
-                />
-              </TabsContent>
-
-              {/* Manual tab */}
-              <TabsContent value="manual" className="mt-8">
-                <ContactForm
-                  formId="car-details-check"
-                  onSubmit={handleManualSubmit}
-                  fields={[
-                    {
-                      name: 'year',
-                      label: 'Year',
-                      required: true,
-                      half: true,
-                      placeholder: '2021',
-                    },
-                    {
-                      name: 'make',
-                      label: 'Make',
-                      required: true,
-                      half: true,
-                      placeholder: 'Toyota',
-                    },
-                    {
-                      name: 'model',
-                      label: 'Model',
-                      required: true,
-                      half: true,
-                      placeholder: 'RAV4',
-                    },
-                    {
-                      name: 'trim',
-                      label: 'Trim',
-                      half: true,
-                      placeholder: 'XLE',
-                    },
-                    {
-                      name: 'mileage',
-                      label: 'Mileage',
-                      required: true,
-                      half: true,
-                      placeholder: '42,000',
-                    },
-                    {
-                      name: 'price',
-                      label: 'Asking price',
-                      required: true,
-                      half: true,
-                      placeholder: '$27,900',
-                    },
-                    {
-                      name: 'condition',
-                      label: 'Condition',
-                      type: 'select',
-                      options: [
-                        'Excellent',
-                        'Good',
-                        'Fair',
-                        'Needs work',
-                      ],
-                      placeholder: 'Choose one',
-                      half: true,
-                    },
-                    {
-                      name: 'zip',
-                      label: 'ZIP code',
-                      half: true,
-                      placeholder: '90210',
-                    },
-                    {
-                      name: 'vin',
-                      label: 'VIN (optional)',
-                    },
-                    {
-                      name: 'email',
-                      label: 'Email for your report',
-                      type: 'email',
-                      required: true,
-                    },
-                  ]}
-                  submitLabel="Check this car"
-                  successMessage="Your vehicle analysis is ready."
-                />
-              </TabsContent>
-
-            </Tabs>
-          </>
-        ) : (
-          <VehicleReport
-            report={report}
-            analysisId={analysisId}
-            onReset={resetAnalysis}
-          />
-        )}
-
+            <CarCheck
+                onUrlSubmit={handleUrlSubmit}
+                onManualSubmit={handleManualSubmit}
+            />
+        </>
       </div>
     </section>
   )

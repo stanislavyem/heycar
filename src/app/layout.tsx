@@ -13,16 +13,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl || "https://withcarpal.com"),
 
   title: {
-    default: "CarPal | Independent AI Car Buying Advocate",
-    template: "%s | CarPal",
+    default: "Car Pal | AI Car Buying",
+    template: "%s | Car Pal",
   },
 
   description:
-    "CarPal is your AI car-buying advocate: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you.",
+    "Car Pal is your AI car-buying: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you.",
 
-  applicationName: "CarPal",
-  authors: [{ name: "CarPal" }],
-  creator: "CarPal",
+  applicationName: "Car Pal",
+  authors: [{ name: "Car Pal" }],
+  creator: "Car Pal",
 
   icons: {
     icon: settings.site.links.find((link) => link.rel === "icon")?.href,
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    siteName: "CarPal",
-    title: "CarPal | Independent AI Car Buying Advocate",
+    siteName: "Car Pal",
+    title: "Car Pal | AI Car Buying",
     description:
       "Find the right car, check its market value and history, compare options and negotiate with dealerships.",
     images: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "CarPal | Independent AI Car Buying Advocate",
+    title: "Car Pal | AI Car Buying",
     description:
       "Find the right car, check its market value and history, compare options and negotiate with dealerships.",
     images: [
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   className="h-9 w-auto mix-blend-multiply"
                 />
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                  Your independent car-buying advocate. We work for the buyer,
+                  Your car-buying pal. We work for the buyer,
                   never the dealership.
                 </p>
               </div>

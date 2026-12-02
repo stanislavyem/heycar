@@ -7,33 +7,33 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://withcarpal.com"
   ),
   title: {
-    default: "CarPal | Independent AI Car Buying Advocate",
-    template: "%s | CarPal",
+    default: "Car Pal | AI Car Buying",
+    template: "%s | Car Pal",
   },
   alternates: {
     canonical: "/",
   },
   description:
-    'CarPal is your AI car-buying advocate: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you.',
+    'Car Pal is your AI car-buying: find the right car, check its market value and history, compare options and negotiate with dealerships. We work for you.',
   openGraph: {
     type: 'website',
-    title: 'CarPal | Independent AI Car Buying Advocate',
+    title: 'Car Pal | AI Car Buying',
     description:
-      'CarPal finds the right car, checks its market value and history, compares options and negotiates the deal with you.',
+      'Car Pal finds the right car, checks its market value and history, compares options and negotiates the deal with you.',
     url: '/',
     images: [
       {
         url: 'https://irp.cdn-website.com/aec24963/dms3rep/multi/opt/carpal-hero-sedan-1200w.png',
-        alt: 'Graphite sedan in a studio, the kind of car CarPal helps you buy',
+        alt: 'Graphite sedan in a studio, the kind of car Car Pal helps you buy',
       },
     ],
   },
 
   twitter: {
     card: 'summary_large_image',
-    title: 'CarPal | Independent AI Car Buying Advocate',
+    title: 'Car Pal | AI Car Buying',
     description:
-      'CarPal finds the right car, checks its market value and history, compares options and negotiates the deal with you.',
+      'Car Pal finds the right car, checks its market value and history, compares options and negotiates the deal with you.',
     images: [
       'https://irp.cdn-website.com/aec24963/dms3rep/multi/opt/carpal-hero-sedan-1200w.png',
     ],

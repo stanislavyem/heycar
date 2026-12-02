@@ -1,10 +1,8 @@
 
 'use client'
-import { Button } from '@/app/ui/button'
 import { Reveal } from '@/app/blocks/reveal'
 import { RuledFeatures } from '@/app/blocks/ruled-features'
 import { FaqPanel } from '@/app/blocks/faq-panel'
-import { ContactForm } from '@/app/blocks/contact-form'
 import { PatternBackdrop } from '@/app/blocks/pattern-backdrop'
 import { TextReveal } from '@/app/super-blocks/text-reveal'
 import Link from 'next/link';
@@ -73,67 +71,44 @@ const faqs = [
   },
 ];
 
+const trust = [
+  { title: "Know the real price", note: "Free market check on any car" },
+  { title: "$499 flat fee", note: "Only if you buy or lease through CarPal" },
+  { title: "No dealer money", note: "We work for the buyer, never the seller" },
+];
+
 export default function Home() {
   return (
     <>
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-700">
-            <p className="text-sm text-muted-foreground">Independent car-buying advocate</p>
+      <PatternBackdrop as="section" id="check" pattern="grid" fade="top" className="scroll-mt-20 border-b border-border">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-24">
+          <div className="mx-auto max-w-3xl text-center animate-in fade-in slide-in-from-bottom-2 duration-700">
+            <p className="text-sm font-medium tracking-wider text-primary uppercase">AI-powered car-buying</p>
             <h1 className="mt-4 font-display text-(length:--display-h1-size) leading-(--display-h1-leading) font-medium tracking-(--display-h1-tracking)">
               The dealership has a salesman. Now you have a pal.
             </h1>
-            <p className="mt-6 max-w-prose text-lg text-muted-foreground md:text-xl">
-              CarPal finds the right car, checks what it is really worth and negotiates with the dealership for you. We work for the buyer, not the dealership.
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
+              Paste a listing and CarPal tells you what it is really worth, what its history hides and which fees to question, before you set foot in the dealership.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Button size="lg" nativeButton={false} render={<a href="#check" />}>
-                Check a car, $499
-              </Button>
-              <a href="#how-it-works" className="text-base underline underline-offset-4 hover:text-primary">
-                See how it works
-              </a>
-            </div>
           </div>
-          <figure className="border border-border bg-surface p-3">
-            <img
-              src="https://irp.cdn-website.com/aec24963/dms3rep/multi/opt/carpal-hero-sedan-1200w.png"
-              srcSet="https://irp.cdn-website.com/aec24963/dms3rep/multi/opt/carpal-hero-sedan-800w.png 800w, https://irp.cdn-website.com/aec24963/dms3rep/multi/opt/carpal-hero-sedan-1200w.png 1200w"
-              sizes="(min-width: 1024px) 40vw, 92vw"
-              width={1152}
-              height={896}
-              alt="Graphite grey sedan photographed against a pale studio backdrop"
-              fetchPriority="high"
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-border pt-3 text-sm">
-              <span className="font-display text-base">Lot 01 &middot; 2022 mid-size sedan</span>
-              <span className="text-muted-foreground">31,400 mi</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="check" className="scroll-mt-20 border-b border-border bg-surface py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-          <div>
-            <h2 className="font-display text-(length:--display-h2-size) leading-(--display-h2-leading) font-medium tracking-(--display-h2-tracking)">
-              Check a car before you talk price.
-            </h2>
-            <p className="mt-4 max-w-prose text-lg text-muted-foreground">
-              Paste a listing or enter the details yourself. You get the fair market range, the history and every fee worth questioning.
-            </p>
-            <p className="mt-8 font-display text-5xl font-medium">$499</p>
-            <p className="mt-1 text-muted-foreground">Flat fee, charged only if you buy or lease a car through CarPal.</p>
+          <div className="mx-auto mt-10 max-w-2xl border border-border bg-surface p-5 shadow-sm sm:p-8">
+            <CarCheck />
           </div>
-          <CarCheck />
+          <ul className="mx-auto mt-10 grid max-w-4xl gap-px border border-border bg-border sm:grid-cols-3">
+            {trust.map((t) => (
+              <li key={t.title} className="bg-background p-5 text-center">
+                <p className="font-display text-2xl font-medium">{t.title}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t.note}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </PatternBackdrop>
 
       <section id="how-it-works" className="scroll-mt-20 py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="max-w-3xl font-display text-(length:--display-h2-size) leading-(--display-h2-leading) font-medium tracking-(--display-h2-tracking)">
-            Four jobs, one advocate, from first search to signed deal.
+            How CarPal works for you.
           </h2>
           <Reveal className="mt-12">
             <RuledFeatures items={lots} columns={4} numbered />
@@ -141,7 +116,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="compare" className="scroll-mt-20 py-16 md:py-24">
+      <section id="compare" className="scroll-mt-20 pt-0 pb-16 md:pb-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="mb-12 max-w-3xl font-display text-(length:--display-h2-size) leading-(--display-h2-leading) font-medium tracking-(--display-h2-tracking)">
             How CarPal stacks up against the usual routes.
@@ -167,7 +142,7 @@ export default function Home() {
                 className="aspect-[4/3] w-full object-cover"
               />
               <figcaption className="mt-3 border-t border-border pt-3 font-display text-base">
-                Lot 02 &middot; 2021 family SUV
+                &middot; 2021 family SUV
               </figcaption>
             </figure>
           </Reveal>
@@ -221,7 +196,7 @@ export default function Home() {
                 className="aspect-[4/3] w-full object-cover"
               />
               <figcaption className="mt-3 border-t border-border pt-3 font-display text-base">
-                Lot 03 &middot; 2023 compact hatchback
+                &middot; 2023 compact hatchback
               </figcaption>
             </figure>
           </div>
@@ -231,7 +206,7 @@ export default function Home() {
       <section id="faq" className="scroll-mt-20 border-t border-border py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 className="mb-12 max-w-3xl font-display text-(length:--display-h2-size) leading-(--display-h2-leading) font-medium tracking-(--display-h2-tracking)">
-            Questions buyers ask first.
+            Frequently asked questions.
           </h2>
           <FaqPanel items={faqs} />
         </div>

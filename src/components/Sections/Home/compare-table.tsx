@@ -1,12 +1,12 @@
-const columns = ["CarPal", "Going solo", "Dealership sales team", "Paid car broker"];
+const columns = ["CarPal", "You", "Dealership", "Broker"];
 
 const rows = [
-  { label: "Whose side they are on", cells: ["Yours alone, with no dealer commissions", "Yours, but you are outmatched", "The store's, and its targets", "Depends on how the broker is paid"] },
-  { label: "How the price is settled", cells: ["A written total with every fee included", "Whatever you manage to push for", "The store sets it, extras come later", "Bargained for you, in varying detail"] },
-  { label: "What you learn about the car", cells: ["Market range and history before any visit", "Only what you dig up yourself", "A report the seller chose to share", "Different with every broker"] },
-  { label: "Add-on and admin fees", cells: ["Flagged, challenged and cut where possible", "Caught only if you know to look", "Usually fixed, seldom reduced", "Different with every broker"] },
-  { label: "Hours you spend", cells: ["Review the deal, then collect the car", "Long visits and repeat trips", "Faster talks, the same forms", "Fewer than doing it alone"] },
-  { label: "Price to you", cells: ["$499 per car", "Your weekends", "Folded into the sticker", "A broker fee on top"] },
+  { label: "Who represents you", cells: ["We work for you. Never the dealer", "You", "The dealer", "A broker"] },
+  { label: "Vehicle selection", cells: ["Top-value cars matched to your needs and budget", "Search sites and visit dealers", "Dealer inventory only", "Finds cars for you"] },
+  { label: "Vehicle insights", cells: ["AI-powered vehicle analysis", "Research it yourself", "Dealer-provided report", "Varies"] },
+  { label: "The price", cells: ["Negotiated out-the-door price in writing", "CWhatever you negotiate, plus fees", "Dealer-set price, plus fees", "Negotiated price, plus fees"] },
+  { label: "Hidden fees", cells: ["Flagged and disputed", "You spot and challenge them", "Often non-negotiable", "Depends"] },
+  { label: "What you pay", cells: ["$499 — only if you buy or lease", "Your time", "Built into the price", "Broker fee or commission"] },
 ];
 
 export function CompareTable() {
